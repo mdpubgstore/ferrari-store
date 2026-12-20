@@ -39,6 +39,20 @@ function closeModal() { document.getElementById('modal').hidden = true; }
 document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+/* المنتجات المميزة: شُريت أكثر من مرة ومن أكثر من عميل */
+fetch('catalog.json')
+  .then(r => r.json())
+  .then(({ products }) => {
+    PRODUCTS = products;
+    const grid = document.getElementById('featured-grid');
+    if (!grid) return;
+    const hot = products.filter(p => p.status === 'available' && p.timesSold > 1 && p.buyers > 1);
+    hot.sort((a, b) => b.timesSold - a.timesSold);
+    grid.innerHTML = hot.length
+      ? hot.map(p => card({ ...p, badge: `🔥 ${p.timesSold} عمليات شراء` })).join('')
+      : '<p class="note center">لا توجد منتجات مميزة حاليًا — ستظهر هنا تلقائيًا عند تكرار الشراء.</p>';
+  });
+
 /* شريط CTA لاصق يظهر بعد التمرير (جوال) */
 const cta = document.getElementById('stickyCta');
 addEventListener('scroll', () => cta.classList.toggle('show', scrollY > 500), { passive: true });
