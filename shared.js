@@ -1,6 +1,8 @@
 /* ===== مشترك: هيدر/فوتر/بطاقات الصفحات المستقلة ===== */
 const TG = 'https://t.me/Ferrari_store24';
 const TGC = 'https://t.me/FERRARICHEAT';
+function tgLink0(t){return TG+'?text='+encodeURIComponent(t);}
+const tgOrder = tgLink0('مرحبًا، أرغب بالطلب من متجر فيراري 🏎️');
 
 const BRAND_HTML = `
   <div class="nav-container">
@@ -18,7 +20,6 @@ const BRAND_HTML = `
     <a class="btn-tg tg-handle-btn" href="${tgOrder}" target="_blank" rel="noopener"><bdi dir="ltr">@Ferrari_store24</bdi></a>
   </div>`;
 
-const tgOrder = 'https://t.me/Ferrari_store24?text=' + encodeURIComponent('مرحبًا، أرغب بالطلب من متجر فيراري 🏎️');
 
 const FOOTER_HTML = `
   <p>للطلب والاستفسار: <a class="tg-u" href="${TG}" target="_blank" rel="noopener"><bdi dir="ltr">@Ferrari_store24</bdi></a> — ولأسعار الموزعين وإيصالات روت: <a class="tg-u" href="${TGC}" target="_blank" rel="noopener"><bdi dir="ltr">@FERRARICHEAT</bdi></a></p>
