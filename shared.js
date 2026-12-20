@@ -33,12 +33,15 @@ function mountChrome(title) {
 
 function tgLink(text) { return `${TG}?text=${encodeURIComponent(text)}`; }
 
+const REGION_LABEL = { global: 'عالمية', korean: 'كورية', vietnamese: 'فيتنامية', taiwanese: 'تايوانية' };
+
 function productCard(p) {
+  const isShards = p.type === 'shards';
   return `
   <article class="card" data-version="${p.version}">
     ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
     <div>
-      <div class="card-icon">${p.type === 'shards' ? '💎' : '🎮'}</div>
+      <div class="card-icon">${isShards ? '💎' : '🎮'}</div>
       <span class="code">${p.code}</span>
       <h4>${p.title}</h4>
       <ul>${p.specs.map(s => `<li>${s}</li>`).join('')}</ul>
@@ -47,10 +50,11 @@ function productCard(p) {
       <p class="price">${p.priceLabel}${p.negotiable ? ' <span class="note">(قابل للتفاوض)</span>' : ' <span class="note">(السعر يُحدد عند الاستفسار)</span>'}</p>
       <p class="note">التسليم: ${p.delivery} — ${p.guarantee}</p>
     </div>
-    <a class="card-btn" href="${tgLink(`مرحبًا، أريد ${p.code} — ${p.title} — ${p.priceLabel}`)}" target="_blank" rel="noopener">${p.type === 'shards' ? 'اطلب الآن 💛' : 'استفسر الآن 💬'}</a>
+    <a class="card-btn" href="${tgLink(`مرحبًا، ${isShards ? 'أريد' : 'أستفسر عن'} ${p.code} — ${p.title} — ${p.priceLabel}`)}" target="_blank" rel="noopener">${isShards ? 'اطلب الآن 💛' : 'استفسر الآن 💬'}</a>
   </article>`;
 }
 
+/* كل صفحة تُحمّل نوعها فقط — الشدات للشدات، الحسابات للحسابات، روت ثابت في صفحته */
 function loadCatalog(type) {
   return fetch('catalog.json').then(r => r.json())
     .then(d => d.products.filter(p => p.type === type && p.status === 'available'));
