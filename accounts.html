@@ -19,18 +19,39 @@
   <section class="page-head hero">
     <div class="hero-badge">🎮 فئات منفصلة وأكواد واضحة</div>
     <h2>حسابات <span>ببجي</span></h2>
-    <p>استفسر قبل التحويل ودائمًا اذكر كود المنتج — النسخ والكودات هي أساس الطلب.</p>
+    <p>استفسر قبل التحويل ودائمًا اذكر كود المنتج.</p>
     <a class="btn btn-outline back-btn-lg" href="index.html">→ رجوع للرئيسية</a>
   </section>
 
-  <section class="section">
-    <div class="tabs" role="tablist" aria-label="فلترة الحسابات">
-      <button class="tab-btn active" data-filter="all">الكل</button>
-      <button class="tab-btn" data-filter="global">عالمية 🔥</button>
-      <button class="tab-btn" data-filter="regions">كورية / فيتنامية / تايوانية</button>
+  <section class="section cat-tabs-section">
+    <div class="tabs" role="tablist" aria-label="أقسام الحسابات">
+      <button class="tab-btn active" data-goto="sec-global">عالمية 🌍</button>
+      <button class="tab-btn" data-goto="sec-korean">كورية 🇰🇷</button>
+      <button class="tab-btn" data-goto="sec-vietnamese">فيتنامية 🇻🇳</button>
+      <button class="tab-btn" data-goto="sec-taiwanese">تايوانية 🇹🇼</button>
     </div>
-    <div class="grid" id="acc-grid"><p class="note center">جارٍ التحميل…</p></div>
   </section>
+
+  <section class="section" id="sec-global">
+    <div class="section-title"><h3>🌍 حسابات عالمية</h3></div>
+    <div class="grid" data-cat="global"></div>
+  </section>
+
+  <section class="section" id="sec-korean">
+    <div class="section-title"><h3>🇰🇷 حسابات كورية</h3></div>
+    <div class="grid" data-cat="korean"></div>
+  </section>
+
+  <section class="section" id="sec-vietnamese">
+    <div class="section-title"><h3>🇻🇳 حسابات فيتنامية</h3></div>
+    <div class="grid" data-cat="vietnamese"></div>
+  </section>
+
+  <section class="section" id="sec-taiwanese">
+    <div class="section-title"><h3>🇹🇼 حسابات تايوانية</h3></div>
+    <div class="grid" data-cat="taiwanese"></div>
+  </section>
+
 </main>
 
 <footer id="site-footer"></footer>
@@ -38,20 +59,17 @@
 <script src="shared.js"></script>
 <script>
 mountChrome('');
-const REGIONAL = ['korean', 'vietnamese', 'taiwanese'];
 loadCatalog('account').then(products => {
-  document.getElementById('acc-grid').innerHTML = products.map(productCard).join('');
-  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('#acc-grid .card').forEach(c => {
-      const v = c.dataset.version;
-      const show = f === 'all' || (f === 'global' ? v === 'global' : REGIONAL.includes(v));
-      c.style.display = show ? 'flex' : 'none';
-    });
-  }));
+  document.querySelectorAll('.grid[data-cat]').forEach(grid => {
+    grid.innerHTML = products.filter(p => p.version === grid.dataset.cat).map(productCard).join('');
+  });
 });
+/* أزرار الأقسام: تنتقل لقسمها فقط */
+document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.cat-tabs-section .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.goto)?.scrollIntoView({ behavior: 'smooth' });
+}));
 </script>
 </body>
 </html>
