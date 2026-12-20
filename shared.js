@@ -63,6 +63,6 @@ function productCard(p) {
 
 /* كل صفحة تُحمّل نوعها فقط — الشدات للشدات، الحسابات للحسابات، روت ثابت في صفحته */
 function loadCatalog(type) {
-  return fetch('catalog.json').then(r => r.json())
+  return fetch('catalog.json?cb=' + Date.now()).then(r => r.json())
     .then(d => d.products.filter(p => p.type === type && p.status === 'available'));
 }
