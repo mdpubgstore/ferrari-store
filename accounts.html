@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الحسابات | فيراري ستور</title>
+<meta name="description" content="حسابات ببجي موبايل: عالمية خرافي، نوادر، طناخة، كورية، فيتنامية، تايوانية — مع ضمان مطابقة البيانات." />
+<link rel="icon" type="image/jpeg" href="favicon-32.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <section class="page-head hero">
+    <div class="hero-badge">🎮 فئات منفصلة وأكواد واضحة</div>
+    <h2>حسابات <span>ببجي</span></h2>
+    <p>استفسر قبل التحويل ودائمًا اذكر كود المنتج — النسخ والكودات هي أساس الطلب.</p>
+    <a class="btn btn-outline back-btn-lg" href="index.html">→ رجوع للرئيسية</a>
+  </section>
+
+  <section class="section">
+    <div class="tabs" role="tablist" aria-label="فلترة الحسابات">
+      <button class="tab-btn active" data-filter="all">الكل</button>
+      <button class="tab-btn" data-filter="global">عالمية 🔥</button>
+      <button class="tab-btn" data-filter="regions">كورية / فيتنامية / تايوانية</button>
+    </div>
+    <div class="grid" id="acc-grid"><p class="note center">جارٍ التحميل…</p></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="shared.js"></script>
+<script>
+mountChrome('');
+const REGIONAL = ['korean', 'vietnamese', 'taiwanese'];
+loadCatalog('account').then(products => {
+  document.getElementById('acc-grid').innerHTML = products.map(productCard).join('');
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#acc-grid .card').forEach(c => {
+      const v = c.dataset.version;
+      const show = f === 'all' || (f === 'global' ? v === 'global' : REGIONAL.includes(v));
+      c.style.display = show ? 'flex' : 'none';
+    });
+  }));
+});
+</script>
+</body>
+</html>

@@ -163,6 +163,13 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 }
 .modal-close:hover { color: var(--text); border-color: var(--text); }
 
+/* ===== صفحات الفئات المستقلة ===== */
+.page-head { padding-bottom: 10px; }
+.back-btn { background: var(--surface); color: var(--yellow) !important; border: 1px solid rgba(255,208,0,.35); }
+.back-btn:hover { background: var(--yellow); color: #0a0a0a !important; }
+.back-btn-lg { margin-top: 6px; }
+.note.center { text-align: center; grid-column: 1/-1; }
+
 /* ===== Responsive ===== */
 @media (min-width: 640px) {
   .grid, .features { grid-template-columns: repeat(2, 1fr); }

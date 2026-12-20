@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الشدات (UC) | فيراري ستور</title>
+<meta name="description" content="شدات ببجي موبايل حسب النسخة: عالمية، كورية، فيتنامية، تايوانية — شحن سريع بإثبات تنفيذ." />
+<link rel="icon" type="image/jpeg" href="favicon-32.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <section class="page-head hero">
+    <div class="hero-badge">💎 شحن مباشر لجميع النسخ</div>
+    <h2>شدات <span>UC</span> حسب النسخة</h2>
+    <p>اختر نسختك — السعر النهائي يُحدد داخل تلجرام مع كود المنتج.</p>
+    <a class="btn btn-outline back-btn-lg" href="index.html">→ رجوع للرئيسية</a>
+  </section>
+
+  <section class="section">
+    <div class="tabs" role="tablist" aria-label="فلترة النسخ">
+      <button class="tab-btn active" data-filter="all">الكل</button>
+      <button class="tab-btn" data-filter="global">عالمية 🌍</button>
+      <button class="tab-btn" data-filter="korean">كورية 🇰🇷</button>
+      <button class="tab-btn" data-filter="vietnamese">فيتنامية 🇻🇳</button>
+      <button class="tab-btn" data-filter="taiwanese">تايوانية 🇹🇼</button>
+    </div>
+    <div class="grid" id="uc-grid"><p class="note center">جارٍ التحميل…</p></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="shared.js"></script>
+<script>
+mountChrome('');
+loadCatalog('shards').then(products => {
+  document.getElementById('uc-grid').innerHTML = products.map(productCard).join('');
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#uc-grid .card').forEach(c =>
+      c.style.display = (f === 'all' || c.dataset.version === f) ? 'flex' : 'none');
+  }));
+});
+</script>
+</body>
+</html>
