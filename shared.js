@@ -12,8 +12,13 @@ const BRAND_HTML = `
       </div>
     </a>
 
-    <a class="btn-tg back-btn" href="index.html">→ رجوع للرئيسية</a>
+    <div class="head-icons">
+      <button class="icon-btn" id="iconCart" type="button" aria-label="السلة">🛒<span class="cart-count" id="cartCount">0</span></button>
+    </div>
+    <a class="btn-tg tg-handle-btn" href="${tgOrder}" target="_blank" rel="noopener">@Ferrari_store24</a>
   </div>`;
+
+const tgOrder = 'https://t.me/Ferrari_store24?text=' + encodeURIComponent('مرحبًا، أرغب بالطلب من متجر فيراري 🏎️');
 
 const FOOTER_HTML = `
   <p>للطلب والاستفسار: <a href="${TG}" target="_blank" rel="noopener">@Ferrari_store24</a> — ولأسعار الموزعين وإيصالات روت: <a href="${TGC}" target="_blank" rel="noopener">@FERRARICHEAT</a></p>

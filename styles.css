@@ -251,3 +251,43 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 }
 .profile-form input:focus, .profile-form select:focus { outline: 2px solid var(--yellow); outline-offset: 1px; border-color: var(--yellow); }
 .profile-form .btn { width: 100%; }
+
+/* ===== زر المعرف في الهيدر ===== */
+.tg-handle-btn { direction: ltr; unicode-bidi: isolate; }
+
+/* ===== توحيد أزرار الأقسام: ذهبي للأولوية، رمادي للباقي ===== */
+.btn-gray {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.btn-gray:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+
+/* ===== شريط التنقل السفلي (جوال) ===== */
+.bottom-bar {
+  display: none; position: fixed; inset-inline: 0; bottom: 0; z-index: 1500;
+  background: rgba(10,10,10,.97); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border); padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.bottom-bar a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  color: var(--muted); text-decoration: none; font-size: .72rem; font-weight: 700;
+  padding: 6px 4px; border-radius: 10px;
+}
+.bottom-bar a span { font-size: 1.15rem; }
+.bottom-bar a:hover, .bottom-bar a.active { color: var(--yellow); }
+@media (max-width: 768px) {
+  .bottom-bar { display: flex; }
+  body { padding-bottom: 72px; }
+  .sticky-cta { bottom: 80px; }
+}
+
+/* ===== صف الثقة أسفل المنتجات المميزة ===== */
+.trust-row {
+  margin-top: 22px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.verified-badge {
+  background: rgba(255,208,0,.1); border: 1px solid rgba(255,208,0,.4); color: var(--yellow);
+  padding: 8px 18px; border-radius: 50px; font-weight: 800; font-size: .88rem;
+}
+.trust-links { color: var(--muted); font-size: .9rem; }
+.trust-links a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.trust-links a:hover { color: var(--yellow); }

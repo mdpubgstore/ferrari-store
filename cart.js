@@ -15,17 +15,10 @@ function cartBadge() {
   b.style.display = n ? 'inline-flex' : 'none';
 }
 
-/* أيقونتا الملف والسلة بجانب الشعار */
+/* تهيئة أيقونة السلة الموجودة أصلًا في الهيدر الموحّد */
 function mountIcons() {
-  const brand = document.querySelector('.brand');
-  if (!brand || document.getElementById('iconProfile')) return;
-  const wrap = document.createElement('div');
-  wrap.className = 'head-icons';
-  wrap.innerHTML = `
-    <button class="icon-btn" id="iconCart" type="button" aria-label="السلة">🛒<span class="cart-count" id="cartCount">0</span></button>
-    <a class="icon-btn" href="profile.html" id="iconProfile" aria-label="ملفي الشخصي">👤</a>`;
-  brand.after(wrap);
-  wrap.querySelector('#iconCart').addEventListener('click', openCart);
+  const btn = document.getElementById('iconCart');
+  if (btn) btn.addEventListener('click', openCart);
   cartBadge();
 }
 
@@ -121,3 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
 function closeModal() { const m = document.getElementById('modal'); if (m) m.hidden = true; }
 document.addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* إبراز القسم الحالي في شريط الجوال */
+document.querySelectorAll('.bottom-bar a').forEach(a => {
+  if (a.getAttribute('href') === location.pathname.split('/').pop() || (location.pathname.endsWith('ferrari-store/') && a.getAttribute('href') === 'index.html'))
+    a.classList.add('active');
+});
