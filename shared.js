@@ -15,14 +15,14 @@ const BRAND_HTML = `
     <div class="head-icons">
       <button class="icon-btn" id="iconCart" type="button" aria-label="السلة">🛒<span class="cart-count" id="cartCount">0</span></button>
     </div>
-    <a class="btn-tg tg-handle-btn" href="${tgOrder}" target="_blank" rel="noopener">@Ferrari_store24</a>
+    <a class="btn-tg tg-handle-btn" href="${tgOrder}" target="_blank" rel="noopener"><bdi dir="ltr">@Ferrari_store24</bdi></a>
   </div>`;
 
 const tgOrder = 'https://t.me/Ferrari_store24?text=' + encodeURIComponent('مرحبًا، أرغب بالطلب من متجر فيراري 🏎️');
 
 const FOOTER_HTML = `
-  <p>للطلب والاستفسار: <a href="${TG}" target="_blank" rel="noopener">@Ferrari_store24</a> — ولأسعار الموزعين وإيصالات روت: <a href="${TGC}" target="_blank" rel="noopener">@FERRARICHEAT</a></p>
-  <p>⚠️ الحساب الرسمي الوحيد @Ferrari_store24 — أي حساب آخر ينتحل الاسم غير مسؤول عنه المتجر. استفسر قبل التحويل.</p>
+  <p>للطلب والاستفسار: <a class="tg-u" href="${TG}" target="_blank" rel="noopener"><bdi dir="ltr">@Ferrari_store24</bdi></a> — ولأسعار الموزعين وإيصالات روت: <a class="tg-u" href="${TGC}" target="_blank" rel="noopener"><bdi dir="ltr">@FERRARICHEAT</bdi></a></p>
+  <p>⚠️ الحساب الرسمي الوحيد <bdi dir="ltr">@Ferrari_store24</bdi> — أي حساب آخر ينتحل الاسم غير مسؤول عنه المتجر. استفسر قبل التحويل.</p>
   <p><a href="index.html">رجوع للرئيسية</a> — <a href="terms.html">شروط الاستخدام</a> — <a href="terms.html#privacy">سياسة الخصوصية</a> — <a href="terms.html#about">من نحن</a> — جميع الحقوق محفوظة © 2026 متجر فيراري (Ferrari Store)</p>`;
 
 function mountChrome(title) {
