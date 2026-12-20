@@ -22,7 +22,7 @@ const BRAND_HTML = `
 const FOOTER_HTML = `
   <p>للطلب والاستفسار: <a href="${TG}" target="_blank" rel="noopener">@Ferrari_store24</a> — ولأسعار الموزعين وإيصالات روت: <a href="${TGC}" target="_blank" rel="noopener">@FERRARICHEAT</a></p>
   <p>⚠️ الحساب الرسمي الوحيد @Ferrari_store24 — أي حساب آخر ينتحل الاسم غير مسؤول عنه المتجر. استفسر قبل التحويل.</p>
-  <p><a href="index.html">رجوع للرئيسية</a> — جميع الحقوق محفوظة © 2026 متجر فيراري (Ferrari Store)</p>`;
+  <p><a href="index.html">رجوع للرئيسية</a> — <a href="terms.html">شروط الاستخدام</a> — جميع الحقوق محفوظة © 2026 متجر فيراري (Ferrari Store)</p>`;
 
 function mountChrome(title) {
   document.getElementById('site-header').innerHTML = BRAND_HTML;

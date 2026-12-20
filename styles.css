@@ -170,6 +170,16 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 .back-btn-lg { margin-top: 6px; }
 .note.center { text-align: center; grid-column: 1/-1; }
 
+/* ===== شروط الاستخدام ===== */
+.terms { display: flex; flex-direction: column; gap: 14px; max-width: 820px; margin-inline: auto; }
+.term-item {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px;
+}
+.term-item h4 { color: var(--yellow); font-weight: 800; margin-bottom: 6px; }
+.term-item p { color: var(--muted); }
+.term-item a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+
 /* ===== Responsive ===== */
 @media (min-width: 640px) {
   .grid, .features { grid-template-columns: repeat(2, 1fr); }
