@@ -36,10 +36,10 @@ header {
 }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
 .brand img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--yellow); object-fit: cover; }
-.brand-text h1 { font-size: 1.2rem; font-weight: 900; color: var(--yellow); line-height: 1.2; }
-.brand-text span { font-size: .75rem; color: var(--muted); }
+.brand-text h1 { font-size: 1.2rem; font-weight: 900; color: var(--yellow); line-height: 1.2; white-space: nowrap; }
+.brand-text span { font-size: .75rem; color: var(--muted); white-space: nowrap; }
 nav { display: flex; gap: 20px; }
-nav a { color: var(--text); text-decoration: none; font-weight: 600; transition: color .2s; }
+nav a { color: var(--text); text-decoration: none; font-weight: 600; transition: color .2s; white-space: nowrap; }
 nav a:hover { color: var(--yellow); }
 .btn-tg {
   background: var(--yellow); color: #0a0a0a; text-decoration: none;
@@ -81,8 +81,10 @@ nav a:hover { color: var(--yellow); }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-  box-shadow: var(--shadow); transition: .2s; position: relative; overflow: hidden;
+  box-shadow: var(--shadow); transition: .2s; position: relative; overflow: visible; min-width: 0;
 }
+.card > * { min-width: 0; }
+.card ul, .card p { overflow-wrap: anywhere; }
 .card:hover { transform: translateY(-4px); border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow), 0 18px 40px rgb(0 0 0 / .45); }
 .badge {
   position: absolute; top: 14px; left: 14px;
@@ -108,7 +110,7 @@ nav a:hover { color: var(--yellow); }
 .rotate-grid .badge { background: var(--red); }
 
 /* ===== Tabs ===== */
-.tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+.tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
 .tab-btn {
   background: var(--surface); color: var(--text); border: 1px solid var(--border);
   padding: 10px 18px; border-radius: 12px; font-weight: 700; cursor: pointer;
@@ -141,6 +143,26 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 }
 .sticky-cta.show { display: inline-flex; opacity: 1; }
 
+/* ===== Modal ===== */
+.modal {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgb(0 0 0 / .7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal[hidden] { display: none; }
+.modal-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; max-width: 420px; width: 100%; box-shadow: var(--shadow); text-align: center;
+}
+.modal-box h4 { color: var(--yellow); font-weight: 800; margin-bottom: 16px; }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.modal-actions .btn, .modal-actions .card-btn { width: 100%; }
+.modal-close {
+  margin-top: 14px; background: transparent; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 18px; font-family: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
+}
+.modal-close:hover { color: var(--text); border-color: var(--text); }
+
 /* ===== Responsive ===== */
 @media (min-width: 640px) {
   .grid, .features { grid-template-columns: repeat(2, 1fr); }
@@ -152,4 +174,7 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 @media (max-width: 768px) {
   nav { display: none; }
   .hero { padding-top: 45px; }
+  .nav-container { gap: 20px; }
+  .brand { min-width: 0; }
+  .btn-tg { margin-inline-start: auto; flex-shrink: 0; font-size: .8rem; padding: 10px 14px; }
 }
