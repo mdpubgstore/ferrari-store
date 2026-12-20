@@ -39,10 +39,10 @@ const REGION_LABEL = { global: 'عالمية', korean: 'كورية', vietnamese:
 function productCard(p) {
   const isShards = p.type === 'shards';
   return `
-  <article class="card" data-version="${p.version}">
+  <article class="card ${p.video ? 'has-video' : ''}" data-version="${p.version}">
     ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
     <div>
-      <div class="card-icon">${isShards ? '💎' : '🎮'}</div>
+      ${p.video ? `<video class="card-media" src="${p.video}" poster="${p.poster || ''}" controls preload="metadata" playsinline></video>` : `<div class="card-icon">${isShards ? '💎' : '🎮'}</div>`}
       <span class="code">${p.code}</span>
       <h4>${p.title}</h4>
       <ul>${p.specs.map(s => `<li>${s}</li>`).join('')}</ul>
@@ -50,6 +50,8 @@ function productCard(p) {
     <div>
       <p class="price">${p.priceLabel}${p.negotiable ? ' <span class="note">(قابل للتفاوض)</span>' : ' <span class="note">(السعر يُحدد عند الاستفسار)</span>'}</p>
       <p class="note">التسليم: ${p.delivery} — ${p.guarantee}</p>
+      ${p.binding ? `<p class="note"><bdi dir="ltr">${p.binding}</bdi></p>` : ''}
+      ${p.contact ? `<p class="contact-line">لتواصل: <a href="${TG}" target="_blank" rel="noopener"><bdi dir="ltr">${p.contact}</bdi></a></p>` : ''}
     </div>
     <div class="card-actions">
       <a class="card-btn" href="${tgLink(`مرحبًا، ${isShards ? 'أريد' : 'أستفسر عن'} ${p.code} — ${p.title} — ${p.priceLabel}`)}" target="_blank" rel="noopener">${isShards ? 'اطلب الآن 💛' : 'استفسر الآن 💬'}</a>

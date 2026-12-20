@@ -309,3 +309,8 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 .tg-u { direction: ltr; unicode-bidi: isolate; }
 .trust-links, .trust-row { padding-inline: 16px; }
 .terms, .profile-form { padding-inline: 4px; }
+
+/* ===== بطاقة بالفيديو ===== */
+.card-media { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; background: #000; }
+.contact-line { font-size: .85rem; color: var(--muted); }
+.contact-line a { color: var(--yellow); text-decoration: none; font-weight: 700; }
