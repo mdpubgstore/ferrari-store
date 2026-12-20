@@ -1,5 +1,3 @@
-const TG = 'https://t.me/Ferrari_store24';
-
 function orderLink(p) {
   const verb = p.type === 'shards' ? 'أريد' : 'أستفسر عن';
   const text = `مرحبًا، ${verb} ${p.code} — ${p.title} — ${p.priceLabel}`;
@@ -53,6 +51,4 @@ fetch('catalog.json')
       : '';
   });
 
-/* شريط CTA لاصق يظهر بعد التمرير (جوال) */
-const cta = document.getElementById('stickyCta');
-addEventListener('scroll', () => cta.classList.toggle('show', scrollY > 500), { passive: true });
+

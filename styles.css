@@ -180,6 +180,25 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 .term-item p { color: var(--muted); }
 .term-item a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 
+/* ===== Header: قائمة الجوال وأزرار الإجراءات ===== */
+.menu-btn {
+  display: none; background: var(--surface); color: var(--yellow); border: 1px solid var(--border);
+  border-radius: 12px; min-width: 44px; min-height: 44px; font-size: 1.2rem; cursor: pointer; font-family: inherit;
+}
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.back-link { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .9rem; white-space: nowrap; }
+.back-link:hover { color: var(--yellow); }
+.site-nav.open { display: flex !important; }
+
+/* ===== الوصول: حالة التركيز ===== */
+.btn:focus-visible, .btn-tg:focus-visible, .card-btn:focus-visible, .tab-btn:focus-visible,
+nav a:focus-visible, .menu-btn:focus-visible, .back-link:focus-visible, footer a:focus-visible {
+  outline: 2px solid var(--yellow); outline-offset: 2px;
+}
+
+/* ===== روابط الأقسام مع الهيدر الثابت ===== */
+section[id], div[id] { scroll-margin-top: 84px; }
+
 /* ===== Responsive ===== */
 @media (min-width: 640px) {
   .grid, .features { grid-template-columns: repeat(2, 1fr); }
@@ -189,9 +208,24 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
   .features { grid-template-columns: repeat(4, 1fr); gap: 24px; }
 }
 @media (max-width: 768px) {
-  nav { display: none; }
   .hero { padding-top: 45px; }
-  .nav-container { gap: 20px; }
-  .brand { min-width: 0; }
-  .btn-tg { margin-inline-start: auto; flex-shrink: 0; font-size: .8rem; padding: 10px 14px; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; order: 3; }
+  .site-nav {
+    display: none; position: absolute; inset-inline: 16px; top: calc(100% + 8px);
+    flex-direction: column; gap: 4px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 10px;
+    box-shadow: var(--shadow); z-index: 1200;
+  }
+  .site-nav a { padding: 12px 14px; border-radius: 10px; min-height: 44px; display: flex; align-items: center; }
+  .site-nav a:hover { background: var(--surface-2); color: var(--yellow); }
+  header { position: sticky; }
+}
+@media (max-width: 480px) {
+  .back-link { display: none; }
+  .btn-tg { font-size: .78rem; padding: 10px 12px; }
+  .brand img { width: 40px; height: 40px; }
+  .brand-text h1 { font-size: 1.05rem; }
+}
+@media (max-width: 380px) {
+  .brand-text span { display: none; }
 }
