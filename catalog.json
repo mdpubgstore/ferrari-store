@@ -56,8 +56,8 @@
         "1800 UC",
         "3850 UC"
       ],
-      "timesSold": 4,
-      "buyers": 4,
+      "timesSold": 0,
+      "buyers": 0,
       "featured": true,
       "badge": "🔥 الأكثر شراءً"
     },
@@ -106,8 +106,8 @@
         "1800 UC",
         "3850 UC"
       ],
-      "timesSold": 2,
-      "buyers": 2,
+      "timesSold": 0,
+      "buyers": 0,
       "featured": true,
       "badge": "🔥 الأكثر شراءً"
     },
@@ -166,8 +166,8 @@
       ],
       "delivery": "تسليم خلال ساعات مع تغيير كامل لبيانات الدخول",
       "guarantee": "ضمان استرجاع 48 ساعة إن لم تطابق البيانات الوصف",
-      "timesSold": 6,
-      "buyers": 5,
+      "timesSold": 0,
+      "buyers": 0,
       "featured": true
     },
     {
@@ -238,8 +238,8 @@
       ],
       "delivery": "تسليم خلال ساعات",
       "guarantee": "ضمان مطابقة البيانات",
-      "timesSold": 3,
-      "buyers": 3,
+      "timesSold": 0,
+      "buyers": 0,
       "featured": true,
       "badge": "🔥 الأكثر شراءً"
     },
