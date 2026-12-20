@@ -39,30 +39,6 @@ function closeModal() { document.getElementById('modal').hidden = true; }
 document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-fetch('catalog.json')
-  .then(r => r.json())
-  .then(({ products }) => {
-    PRODUCTS = products;
-    document.getElementById('accounts-grid').innerHTML =
-      products.filter(p => p.type === 'account' && p.status === 'available')
-        .map(p => card(p, 'account-card')).join('');
-    initFilters();
-  });
-
-function initFilters() {
-  const map = { all: null, global: ['global'], regions: ['korean', 'vietnamese', 'taiwanese'] };
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const allow = map[btn.dataset.filter];
-      document.querySelectorAll('.account-card').forEach(c => {
-        c.style.display = !allow || allow.includes(c.dataset.version) ? 'flex' : 'none';
-      });
-    });
-  });
-}
-
 /* شريط CTA لاصق يظهر بعد التمرير (جوال) */
 const cta = document.getElementById('stickyCta');
 addEventListener('scroll', () => cta.classList.toggle('show', scrollY > 500), { passive: true });
