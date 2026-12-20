@@ -11,12 +11,7 @@ const BRAND_HTML = `
         <span>Ferrari Store | PUBG Services</span>
       </div>
     </a>
-    <nav aria-label="القائمة الرئيسية">
-      <a href="uc.html">الشدات</a>
-      <a href="subscriptions.html">الاشتراكات</a>
-      <a href="accounts.html">الحسابات</a>
-      <a href="profile.html">👤 ملفي</a>
-    </nav>
+
     <a class="btn-tg back-btn" href="index.html">→ رجوع للرئيسية</a>
   </div>`;
 

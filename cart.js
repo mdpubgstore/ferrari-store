@@ -22,8 +22,8 @@ function mountIcons() {
   const wrap = document.createElement('div');
   wrap.className = 'head-icons';
   wrap.innerHTML = `
-    <a class="icon-btn" href="profile.html" id="iconProfile" aria-label="ملفي الشخصي">👤</a>
-    <button class="icon-btn" id="iconCart" type="button" aria-label="السلة">🛒<span class="cart-count" id="cartCount">0</span></button>`;
+    <button class="icon-btn" id="iconCart" type="button" aria-label="السلة">🛒<span class="cart-count" id="cartCount">0</span></button>
+    <a class="icon-btn" href="profile.html" id="iconProfile" aria-label="ملفي الشخصي">👤</a>`;
   brand.after(wrap);
   wrap.querySelector('#iconCart').addEventListener('click', openCart);
   cartBadge();
