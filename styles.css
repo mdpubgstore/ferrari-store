@@ -195,3 +195,59 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
   .brand { min-width: 0; }
   .btn-tg { margin-inline-start: auto; flex-shrink: 0; font-size: .8rem; padding: 10px 14px; }
 }
+
+/* ===== أيقونات الهيدر: ملف + سلة ===== */
+.head-icons { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  position: relative; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  min-width: 44px; min-height: 44px; border-radius: 12px; font-size: 1.15rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: .2s;
+}
+.icon-btn:hover { border-color: var(--yellow); transform: translateY(-2px); }
+.cart-count {
+  position: absolute; top: -6px; left: -6px; background: var(--red); color: #fff;
+  min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+  font-size: .7rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+}
+.static-icons { margin-inline-start: auto; }
+@media (max-width: 768px) { .static-icons { margin-inline-start: auto; } nav { display: none; } }
+
+/* ===== أزرار البطاقة المزدوجة ===== */
+.card-actions { display: flex; flex-direction: column; gap: 8px; }
+.add-cart {
+  background: transparent; border: 1px dashed rgba(255,208,0,.5); color: var(--yellow);
+  border-radius: 12px; min-height: 44px; font-family: inherit; font-weight: 700; cursor: pointer; transition: .2s;
+}
+.add-cart:hover { background: rgba(255,208,0,.12); border-style: solid; }
+
+/* ===== السلة ===== */
+.cart-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
+  font-size: .9rem; text-align: start;
+}
+.cart-qty { display: inline-flex; align-items: center; gap: 8px; }
+.cart-qty button {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--yellow); font-weight: 800; cursor: pointer;
+}
+.cart-qty button:hover { border-color: var(--yellow); }
+
+/* ===== توست ===== */
+#toast {
+  position: fixed; bottom: 80px; inset-inline: 20px; z-index: 3000; margin-inline: auto; max-width: 380px;
+  background: var(--yellow); color: #0a0a0a; font-weight: 800; text-align: center;
+  padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(12px); transition: .25s; pointer-events: none;
+}
+#toast.show { opacity: 1; transform: none; }
+
+/* ===== نموذج الملف الشخصي ===== */
+.profile-form { display: flex; flex-direction: column; gap: 14px; }
+.profile-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; color: var(--muted); font-size: .9rem; }
+.profile-form input, .profile-form select {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: inherit; font-size: 1rem; padding: 12px 14px; min-height: 48px;
+}
+.profile-form input:focus, .profile-form select:focus { outline: 2px solid var(--yellow); outline-offset: 1px; border-color: var(--yellow); }
+.profile-form .btn { width: 100%; }

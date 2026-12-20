@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ملفي الشخصي | فيراري ستور</title>
+<meta name="description" content="الملف الشخصي في متجر فيراري — بياناتك المختصرة لتسريع الطلب عبر تلجرام." />
+<link rel="icon" type="image/jpeg" href="favicon-32.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <section class="page-head hero">
+    <div class="hero-badge">👤 ملفك الشخصي</div>
+    <h2>بياناتي <span>الاختيارية</span></h2>
+    <p>تُحفظ على جهازك فقط (localStorage) ولا تُرسل لأي خادم — تُرفق تلقائيًا مع رسالة طلبك عند إتمام الشراء عبر تلجرام.</p>
+  </section>
+
+  <section class="section">
+    <form class="terms profile-form" id="profileForm">
+      <label>الاسم (اختياري)
+        <input type="text" id="pf-name" maxlength="40" placeholder="مثال: أبو خالد" autocomplete="name" />
+      </label>
+      <label>معرف اللعبة UID (اختياري)
+        <input type="text" id="pf-gameId" inputmode="numeric" maxlength="15" placeholder="مثال: 51234567890" />
+      </label>
+      <label>النسخة المفضلة
+        <select id="pf-version">
+          <option value="">— بدون تحديد —</option>
+          <option value="عالمية">عالمية</option>
+          <option value="كورية">كورية</option>
+          <option value="فيتنامية">فيتنامية</option>
+          <option value="تايوانية">تايوانية</option>
+        </select>
+      </label>
+      <p class="note">⚠️ لا تُدخل كلمات مرور أو بيانات دفع هنا أبدًا — أي طلب بيانات حساسة خارج القنوات الرسمية هو نصب.</p>
+      <button class="btn btn-primary" type="submit">حفظ الملف 💾</button>
+      <button class="modal-close" type="button" id="pf-clear" style="margin-top:0">حذف بياناتي 🗑️</button>
+    </form>
+
+    <div class="terms" style="margin-top:24px">
+      <article class="term-item"><h4>🛒 سلتي الحالية</h4><p id="cart-summary">سلتك فارغة حاليًا.</p></article>
+      <a class="card-btn" href="index.html">→ رجوع للرئيسية</a>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="shared.js"></script>
+<script src="cart.js"></script>
+<script>
+mountChrome('');
+const pr = profileGet();
+document.getElementById('pf-name').value = pr.name || '';
+document.getElementById('pf-gameId').value = pr.gameId || '';
+document.getElementById('pf-version').value = pr.version || '';
+document.getElementById('profileForm').addEventListener('submit', e => {
+  e.preventDefault();
+  localStorage.setItem(PROFILE_KEY, JSON.stringify({
+    name: document.getElementById('pf-name').value.trim(),
+    gameId: document.getElementById('pf-gameId').value.trim(),
+    version: document.getElementById('pf-version').value,
+    updatedAt: new Date().toISOString()
+  }));
+  toast('تم حفظ ملفك على هذا الجهاز ✅');
+});
+document.getElementById('pf-clear').addEventListener('click', () => {
+  if (confirm('حذف جميع بياناتك المحفوظة؟')) { localStorage.removeItem(PROFILE_KEY); location.reload(); }
+});
+const items = cartGet();
+document.getElementById('cart-summary').innerHTML = items.length
+  ? items.map(i => `• ${i.title} (${i.qty})`).join('<br>') + `<br><a href="#" onclick="openCart();return false">فتح السلة 🛒</a>`
+  : 'سلتك فارغة حاليًا.';
+</script>
+</body>
+</html>

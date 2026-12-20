@@ -15,6 +15,7 @@ const BRAND_HTML = `
       <a href="uc.html">الشدات</a>
       <a href="subscriptions.html">الاشتراكات</a>
       <a href="accounts.html">الحسابات</a>
+      <a href="profile.html">👤 ملفي</a>
     </nav>
     <a class="btn-tg back-btn" href="index.html">→ رجوع للرئيسية</a>
   </div>`;
@@ -50,7 +51,10 @@ function productCard(p) {
       <p class="price">${p.priceLabel}${p.negotiable ? ' <span class="note">(قابل للتفاوض)</span>' : ' <span class="note">(السعر يُحدد عند الاستفسار)</span>'}</p>
       <p class="note">التسليم: ${p.delivery} — ${p.guarantee}</p>
     </div>
-    <a class="card-btn" href="${tgLink(`مرحبًا، ${isShards ? 'أريد' : 'أستفسر عن'} ${p.code} — ${p.title} — ${p.priceLabel}`)}" target="_blank" rel="noopener">${isShards ? 'اطلب الآن 💛' : 'استفسر الآن 💬'}</a>
+    <div class="card-actions">
+      <a class="card-btn" href="${tgLink(`مرحبًا، ${isShards ? 'أريد' : 'أستفسر عن'} ${p.code} — ${p.title} — ${p.priceLabel}`)}" target="_blank" rel="noopener">${isShards ? 'اطلب الآن 💛' : 'استفسر الآن 💬'}</a>
+      <button class="add-cart" type="button" onclick="addToCart('${p.code}')">🛒 أضف للسلة</button>
+    </div>
   </article>`;
 }
 
