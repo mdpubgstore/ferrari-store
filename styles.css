@@ -314,3 +314,21 @@ footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
 .card-media { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; background: #000; }
 .contact-line { font-size: .85rem; color: var(--muted); }
 .contact-line a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+
+/* ===== بطاقات مصغّرة + نافذة تفاصيل ===== */
+.mini-card { cursor: pointer; gap: 10px; padding: 16px; }
+.mini-card:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.mini-top { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.mini-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); background: #000; }
+.play-chip {
+  position: absolute; top: 8px; inset-inline-end: 8px;
+  background: rgb(10 10 10 / .75); color: var(--yellow); font-size: .72rem; font-weight: 800;
+  padding: 4px 10px; border-radius: 50px; border: 1px solid rgba(255,208,0,.4); pointer-events: none;
+}
+.mini-hint { font-size: .78rem; color: var(--muted); text-align: center; }
+.modal.wide .modal-box { max-width: 640px; max-height: 88vh; overflow-y: auto; text-align: start; }
+.detail-video { width: 100%; border-radius: 12px; background: #000; margin-bottom: 12px; }
+.detail-specs { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.detail-specs li { color: var(--text); font-size: .92rem; }
+.modal.wide .btn, .modal.wide .add-cart { width: 100%; }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); } }
